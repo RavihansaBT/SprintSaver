@@ -1,0 +1,481 @@
+:root {
+    /* Default Dark Theme */
+    --primary-color: #4c9aff;
+    --primary-hover: #2684ff;
+    --success-color: #57d9a3;
+    --danger-color: #ff7452;
+    --warning-color: #ffc400;
+    --bg-color: #1d2125;
+    --text-color: #dcdfe4;
+    --text-subtle: #9fadbc;
+    --border-color: #2c333a;
+    --card-bg: #22272b;
+    --input-bg: #22272b;
+    --input-border: #3b4754;
+    --timeline-bg: #2c333a;
+    --timeline-hover: #3b4754;
+    --btn-text: #ffffff;
+    --btn-secondary-bg: #a1bdd914;
+    --btn-secondary-text: #dcdfe4;
+    --banner-text: #000000;
+}
+
+[data-theme="light"] {
+    --primary-color: #0052cc;
+    --primary-hover: #0065ff;
+    --success-color: #36b37e;
+    --danger-color: #ff5630;
+    --warning-color: #ffab00;
+    --bg-color: #f4f5f7;
+    --text-color: #172b4d;
+    --text-subtle: #5e6c84;
+    --border-color: #dfe1e6;
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #dfe1e6;
+    --timeline-bg: #ebecf0;
+    --timeline-hover: #dfe1e6;
+    --btn-text: #ffffff;
+    --btn-secondary-bg: #42526e;
+    --btn-secondary-text: #ffffff;
+    --banner-text: #ffffff;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    width: 400px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+}
+
+/* BANNER */
+.app-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    background-color: var(--primary-color);
+    color: var(--banner-text);
+    gap: 10px;
+}
+
+.app-logo {
+    width: 24px;
+    height: 24px;
+}
+
+.app-banner h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* HEADER & TABS */
+.header {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tabs {
+    display: flex;
+    flex: 1;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-subtle);
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* THEME TOGGLE */
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0 16px;
+    font-size: 18px;
+    color: var(--text-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    color: var(--text-color);
+}
+
+/* VIEWS */
+.view {
+    display: none;
+    flex: 1;
+    padding: 2px;
+    overflow: hidden;
+}
+
+.view.active {
+    display: flex;
+    flex-direction: column;
+}
+
+#view-settings {
+    overflow-y: auto;
+    padding-right: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+}
+
+/* FORMS */
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-subtle);
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--text-color);
+    border-radius: 3px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.input-group input {
+    flex: 1;
+    height: 36px;
+}
+
+.input-group .btn {
+    width: 60px; /* Fixed width for alignment */
+    flex: 0 0 60px;
+    margin-bottom: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.icon-btn {
+    font-size: 16px;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--btn-text);
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn.secondary {
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+}
+
+.btn.success {
+    background-color: var(--success-color);
+    color: var(--btn-text);
+}
+
+.btn.text {
+    background: none;
+    color: var(--text-subtle);
+    text-decoration: underline;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ACCORDION */
+.accordion-item {
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    margin-bottom: 8px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.accordion-item.expanded {
+    flex: 1; /* Take available space */
+    min-height: 0; /* Allow shrinking */
+}
+
+.accordion-item.collapsed {
+    flex: 0 0 auto; /* Shrink to header height */
+}
+
+.accordion-header {
+    padding: 12px;
+    background-color: var(--bg-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    user-select: none;
+}
+
+.accordion-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.accordion-header:hover {
+    background-color: var(--timeline-hover);
+}
+
+.accordion-content {
+    padding: 12px;
+    overflow-y: auto;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+}
+
+.accordion-item.expanded .accordion-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.accordion-content.full-height {
+    padding: 0; /* Remove padding for timeline list container */
+}
+
+.chevron {
+    font-size: 12px;
+    color: var(--text-subtle);
+}
+
+/* MINI TIMELINE */
+.mini-timeline-wrapper {
+    margin-top: 16px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1px;
+}
+
+.mini-timeline-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    margin-bottom: 8px;
+}
+
+.mini-timeline {
+    height: 10px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+}
+
+.mini-block {
+    flex: 1;
+    min-width: 3px;
+    height: 100%;
+    background-color: var(--primary-color);
+    border-right: 1px solid var(--bg-color);
+    cursor: pointer;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.mini-block:last-child {
+    border-right: none;
+}
+
+.mini-block:hover {
+    opacity: 1;
+}
+
+.mini-block.conflict {
+    background-color: var(--danger-color);
+}
+
+.mini-block.gap {
+    background-color: var(--warning-color);
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* TIMELINE LIST (Adjustments) */
+.timeline-container {
+    background-color: var(--card-bg);
+    border: none; /* Remove border as accordion has it */
+    border-radius: 0;
+    padding: 10px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.timeline-block {
+    padding: 8px;
+    margin-bottom: 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+    border-left: 4px solid var(--primary-color);
+    background-color: var(--timeline-bg);
+    transition: background-color 0.2s;
+    color: var(--text-color);
+}
+
+.timeline-block:hover {
+    background-color: var(--timeline-hover);
+}
+
+.timeline-block.conflict {
+    background-color: rgba(255, 86, 48, 0.1); /* Transparent red */
+    border-left-color: var(--danger-color);
+}
+
+.timeline-block.gap {
+    background-color: rgba(255, 171, 0, 0.1); /* Transparent yellow */
+    border-left-color: var(--warning-color);
+    cursor: default;
+}
+
+.block-time {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.block-key {
+    font-weight: 600;
+    color: var(--text-subtle);
+}
+
+.delete-log-btn {
+    background: none;
+    border: none;
+    color: var(--text-subtle);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 4px;
+    border-radius: 3px;
+}
+
+.delete-log-btn:hover {
+    color: var(--danger-color);
+    background-color: rgba(255, 86, 48, 0.1);
+}
+
+/* SETTINGS */
+.ticket-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.ticket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    margin-bottom: 4px;
+    border-radius: 3px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.error-msg {
+    color: var(--danger-color);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+small {
+    color: var(--text-subtle);
+    font-size: 11px;
+}
+
+
+.action-section{
+    padding: 12px;
+}

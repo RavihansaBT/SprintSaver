@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SprintSaver</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="app-banner">
+            <img src="icon.png" alt="Logo" class="app-logo">
+            <h1>SprintSaver</h1>
+        </div>
+        <div class="header">
+            <div class="tabs">
+                <button id="tab-timeline" class="tab-btn active">Timeline</button>
+                <button id="tab-settings" class="tab-btn">Settings</button>
+            </div>
+            <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme">
+                <span id="theme-icon">🌙</span>
+            </button>
+        </div>
+
+        <!-- TIMELINE VIEW -->
+        <div id="view-timeline" class="view active">
+
+            <!-- ACCORDION: LOG WORK -->
+            <div class="accordion-item expanded" id="acc-log-work">
+                <div class="accordion-header" id="header-log-work">
+                    <h3>Log Work</h3>
+                    <span class="chevron">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="input-section">
+                        <div class="form-group">
+                            <label for="log-issue-key">Issue Key</label>
+                            <select id="log-issue-key">
+                                <option value="" disabled selected>Select Issue</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="log-description">Description</label>
+                            <input type="text" id="log-description" placeholder="What did you do?">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="log-date">Date</label>
+                                <input type="date" id="log-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="log-start-time">Start Time</label>
+                                <input type="time" id="log-start-time">
+                            </div>
+                            <div class="form-group">
+                                <label for="log-duration">Duration (min)</label>
+                                <input type="number" id="log-duration" min="1" placeholder="30">
+                            </div>
+                        </div>
+                        <button id="btn-add-log" class="btn primary">Add to Timeline</button>
+                        <button id="btn-save-edit" class="btn secondary hidden">Save Changes</button>
+                        <button id="btn-cancel-edit" class="btn text hidden">Cancel</button>
+                    </div>
+
+                    <!-- MINI TIMELINE (Visible only when Log Work is expanded) -->
+                    <div class="mini-timeline-wrapper">
+                        <div class="mini-timeline-label">Mini Timeline</div>
+                        <div id="mini-timeline" class="mini-timeline">
+                            <!-- Horizontal blocks injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACCORDION: TIMELINE LIST -->
+            <div class="accordion-item collapsed" id="acc-timeline-list">
+                <div class="accordion-header" id="header-timeline-list">
+                    <h3>Timeline</h3>
+                    <span class="chevron">▶</span>
+                </div>
+                <div class="accordion-content full-height">
+                    <div id="timeline-container" class="timeline-container">
+                        <!-- Timeline blocks will be injected here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="btn-submit-jira" class="btn success">Sync to Jira</button>
+            </div>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div id="view-settings" class="view">
+            <div class="settings-section">
+                <h3>Manage Tickets</h3>
+                <div class="form-group">
+                    <label for="setting-jira-url">Jira Base URL</label>
+                    <div class="input-group">
+                        <input type="text" id="setting-jira-url" placeholder="https://company.atlassian.net">
+                        <button id="btn-open-jira" class="btn secondary icon-btn" title="Open Jira" disabled>↗</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="setting-issue-key">Add Issue Key</label>
+                    <div class="input-group">
+                        <input type="text" id="setting-issue-key" placeholder="PROJ-123">
+                        <button id="btn-add-ticket" class="btn primary">Add</button>
+                    </div>
+                    <p id="settings-error" class="error-msg"></p>
+                </div>
+
+                <div class="ticket-list-section">
+                    <h4>Saved Tickets</h4>
+                    <ul id="ticket-list" class="ticket-list">
+                        <!-- List items injected here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
